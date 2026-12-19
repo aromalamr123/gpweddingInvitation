@@ -17,9 +17,7 @@
       <header class="topbar">
         <a class="monogram" href="#welcome" aria-label="Back to invitation cover">G<span>✦</span></a>
         <div class="topbar-copy"><span class="topbar-kicker">A family invitation</span><span class="topbar-title">Greeshma’s wedding</span></div>
-        <button class="sound-toggle" type="button" aria-label="Toggle ambient sound" title="Sound is currently off">
-          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">Sound off</span>
-        </button>
+        <span class="topbar-note">A day blessed by tradition</span>
       </header>
 
       <div class="experience">
@@ -28,25 +26,34 @@
           <span class="rail-line"></span>
           <span class="rail-number">01 — 04</span>
           <div class="rail-dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></div>
-          <span class="rail-date">KOLLAM · 2027</span>
+          <span class="rail-date">KOLLAM · INDIA</span>
         </aside>
 
         <div class="scroll-region" id="invitationScroll">
           <section class="hero section" id="welcome">
-            <div class="hero-media">
-              <video class="hero-video" autoplay muted loop playsinline aria-label="A compass resting on an old nautical invitation">
-                <source src="references/video_1797514536483174.mp4" type="video/mp4" />
-              </video>
-              <div class="media-vignette"></div>
-              <div class="coordinates">08° 53′ N&nbsp;&nbsp; 76° 36′ E <span>·</span> KOLLAM, INDIA</div>
-              <div class="hero-overline"><span class="tiny-lotus">✿</span> ॥ श्री गणेशाय नमः ॥ <span class="tiny-lotus">✿</span></div>
-              <div class="hero-copy">
-                <p class="eyebrow">With the blessings of our families</p>
-                <h1>Greeshma <em>&amp;</em><br /><span>Prasanth</span></h1>
-                <p class="hero-caption">Two hearts, one beautiful voyage</p>
+            <div class="hero-media" id="heroMedia">
+              <div class="opening-cover" id="openingCover">
+                <p class="opening-mantra">॥ श्री गणेशाय नमः ॥</p>
+                <div class="opening-compass" aria-hidden="true">
+                  <span class="compass-point point-n">N</span><span class="compass-point point-e">E</span>
+                  <span class="compass-point point-s">S</span><span class="compass-point point-w">W</span>
+                  <div class="compass-face"><div class="compass-needle">✥</div><span>G</span><i>✦</i><span>P</span></div>
+                </div>
+                <p class="opening-kicker">A WEDDING INVITATION</p>
+                <button class="open-invitation-button" type="button" aria-label="Turn the compass to open the invitation">
+                  TURN THE COMPASS <span aria-hidden="true">↗</span>
+                </button>
+                <p class="opening-footer">A new voyage begins with a blessing</p>
               </div>
-              <div class="hero-date"><span>07</span><span class="date-rule"></span><span>FEBRUARY<br />2027</span></div>
-              <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation"><span>DISCOVER THE DAY</span><i>↓</i></a>
+              <div class="hero-reveal" id="heroReveal" aria-hidden="true" aria-live="polite">
+                <div class="hero-overline"><span class="tiny-lotus">✿</span> ॥ श्री गणेशाय नमः ॥ <span class="tiny-lotus">✿</span></div>
+                <div class="hero-copy">
+                  <p class="eyebrow">With the blessings of our families</p>
+                  <h1 tabindex="-1">Greeshma <em>&amp;</em><br /><span>Prasanth</span></h1>
+                  <p class="hero-caption">Two hearts, one beautiful voyage</p>
+                </div>
+                <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation"><span>DISCOVER THE INVITATION</span><i>↓</i></a>
+              </div>
               <div class="corner-ornament top-left" aria-hidden="true">✦</div><div class="corner-ornament top-right" aria-hidden="true">✦</div>
             </div>
             <div class="hero-footer"><span>॥ शुभ विवाह ॥</span><span class="footer-compass">N <b>✥</b> S</span><span>AN INVITATION TO CELEBRATE</span></div>

@@ -25,18 +25,19 @@ const sectionObserver = new IntersectionObserver((entries) => {
 
 sections.forEach((section) => sectionObserver.observe(section));
 
-const heroVideo = document.querySelector(".hero-video");
-const soundToggle = document.querySelector(".sound-toggle");
-soundToggle?.addEventListener("click", () => {
-  if (!heroVideo) return;
-  heroVideo.muted = !heroVideo.muted;
-  const isMuted = heroVideo.muted;
-  soundToggle.setAttribute("aria-pressed", String(!isMuted));
-  soundToggle.setAttribute("aria-label", isMuted ? "Turn on video sound" : "Turn off video sound");
-  soundToggle.title = isMuted ? "Sound is currently off" : "Sound is currently on";
-  const label = soundToggle.querySelector(".sound-label");
-  if (label) label.textContent = isMuted ? "Sound off" : "Sound on";
-  if (!isMuted) heroVideo.play().catch(() => {});
+const heroMedia = document.querySelector("#heroMedia");
+const openingCover = document.querySelector("#openingCover");
+const openInvitationButton = document.querySelector(".open-invitation-button");
+openInvitationButton?.addEventListener("click", () => {
+  if (!heroMedia || !openingCover) return;
+  heroMedia.classList.add("is-open");
+  openingCover.setAttribute("aria-hidden", "true");
+  document.querySelector("#heroReveal")?.setAttribute("aria-hidden", "false");
+  openInvitationButton.disabled = true;
+  window.setTimeout(() => {
+    openingCover.remove();
+    document.querySelector(".hero-copy h1")?.focus({ preventScroll: true });
+  }, 850);
 });
 
 setActiveSection("welcome");
