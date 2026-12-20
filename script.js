@@ -1,5 +1,5 @@
 const scrollRegion = document.querySelector("#invitationScroll");
-const sections = [...document.querySelectorAll(".scroll-region .section")];
+const sections = [...document.querySelectorAll(".scroll-region .section:not(#welcome)")];
 const navLinks = [...document.querySelectorAll(".bottom-nav a")];
 const railDots = [...document.querySelectorAll(".rail-dots i")];
 
@@ -27,7 +27,9 @@ sections.forEach((section) => sectionObserver.observe(section));
 
 const heroMedia = document.querySelector("#heroMedia");
 const openingCover = document.querySelector("#openingCover");
-const openInvitationButton = document.querySelector(".open-invitation-button");
+const experience = document.querySelector(".experience");
+const invitationShell = document.querySelector(".invitation-shell");
+const openInvitationButton = document.querySelector(".opening-compass");
 openInvitationButton?.addEventListener("click", () => {
   if (!heroMedia || !openingCover) return;
   heroMedia.classList.add("is-open");
@@ -36,6 +38,8 @@ openInvitationButton?.addEventListener("click", () => {
   openInvitationButton.disabled = true;
   window.setTimeout(() => {
     openingCover.remove();
+    experience?.classList.add("is-open");
+    invitationShell?.classList.add("is-open");
     document.querySelector(".hero-copy h1")?.focus({ preventScroll: true });
   }, 850);
 });
