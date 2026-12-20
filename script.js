@@ -45,3 +45,30 @@ openInvitationButton?.addEventListener("click", () => {
 });
 
 setActiveSection("welcome");
+
+const weddingCountdown = document.querySelector("#weddingCountdown");
+if (weddingCountdown) {
+  const targetTime = Date.parse(weddingCountdown.dataset.target);
+  const countdownFields = {
+    days: document.querySelector("#countdownDays"),
+    hours: document.querySelector("#countdownHours"),
+    minutes: document.querySelector("#countdownMinutes"),
+    seconds: document.querySelector("#countdownSeconds"),
+  };
+  const updateCountdown = () => {
+    const remaining = Math.max(0, targetTime - Date.now());
+    const days = Math.floor(remaining / 86_400_000);
+    const hours = Math.floor((remaining % 86_400_000) / 3_600_000);
+    const minutes = Math.floor((remaining % 3_600_000) / 60_000);
+    const seconds = Math.floor((remaining % 60_000) / 1_000);
+    countdownFields.days.textContent = String(days).padStart(2, "0");
+    countdownFields.hours.textContent = String(hours).padStart(2, "0");
+    countdownFields.minutes.textContent = String(minutes).padStart(2, "0");
+    countdownFields.seconds.textContent = String(seconds).padStart(2, "0");
+    if (remaining === 0) {
+      document.querySelector(".countdown-panel .eyebrow").textContent = "The celebration is underway";
+    }
+  };
+  updateCountdown();
+  window.setInterval(updateCountdown, 1_000);
+}
