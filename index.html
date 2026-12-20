@@ -29,7 +29,31 @@
               <div class="opening-cover" id="openingCover">
                 <p class="opening-kicker">A WEDDING INVITATION</p>
                 <button class="opening-compass" type="button" aria-label="Turn the nautical wheel to open the invitation">
-                  <img src="assets/compass-wheel.jpg" alt="Antique nautical compass wheel" />
+                  <svg class="ship-wheel" viewBox="0 0 300 300" role="img" aria-label="Illustrated brass nautical wheel">
+                    <defs>
+                      <linearGradient id="wheelBrass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d79a"/><stop offset=".35" stop-color="#98703a"/><stop offset=".58" stop-color="#e4c47e"/><stop offset="1" stop-color="#70502d"/></linearGradient>
+                      <radialGradient id="wheelHub"><stop stop-color="#f0d897"/><stop offset=".55" stop-color="#a47b43"/><stop offset="1" stop-color="#4c3c27"/></radialGradient>
+                      <g id="wheelSpoke" fill="url(#wheelBrass)" stroke="#4d3d28" stroke-width="2">
+                        <path d="M144 151 143 72q0-7 7-7t7 7l-1 79z"/>
+                        <path d="M145 70 144 42q0-9 6-12 6 3 6 12l-1 28z"/>
+                        <circle cx="150" cy="31" r="10"/>
+                        <circle cx="150" cy="31" r="4" fill="#d7b771" stroke="#58472e"/>
+                      </g>
+                    </defs>
+                    <circle cx="150" cy="150" r="115" fill="#101b23" fill-opacity=".45" stroke="url(#wheelBrass)" stroke-width="2"/>
+                    <circle cx="150" cy="150" r="105" fill="none" stroke="url(#wheelBrass)" stroke-width="3" stroke-dasharray="2 5"/>
+                    <circle cx="150" cy="150" r="91" fill="#17252a" stroke="url(#wheelBrass)" stroke-width="16"/>
+                    <circle cx="150" cy="150" r="83" fill="none" stroke="#e6cc8e" stroke-opacity=".6" stroke-width="1.5"/>
+                    <circle cx="150" cy="150" r="73" fill="none" stroke="#9f804c" stroke-opacity=".42" stroke-width="1"/>
+                    <use href="#wheelSpoke"/><use href="#wheelSpoke" transform="rotate(45 150 150)"/><use href="#wheelSpoke" transform="rotate(90 150 150)"/><use href="#wheelSpoke" transform="rotate(135 150 150)"/>
+                    <use href="#wheelSpoke" transform="rotate(180 150 150)"/><use href="#wheelSpoke" transform="rotate(225 150 150)"/><use href="#wheelSpoke" transform="rotate(270 150 150)"/><use href="#wheelSpoke" transform="rotate(315 150 150)"/>
+                    <circle cx="150" cy="150" r="31" fill="url(#wheelHub)" stroke="#e8d093" stroke-width="2"/>
+                    <circle cx="150" cy="150" r="21" fill="none" stroke="#634c2d" stroke-width="2"/>
+                    <circle cx="150" cy="150" r="10" fill="#5c472d" stroke="#efd99f" stroke-width="2"/>
+                    <circle cx="150" cy="150" r="3" fill="#f4e1ac"/>
+                    <text x="150" y="17" text-anchor="middle">N</text><text x="283" y="154" text-anchor="middle">E</text>
+                    <text x="150" y="294" text-anchor="middle">S</text><text x="17" y="154" text-anchor="middle">W</text>
+                  </svg>
                   <span class="wheel-callout">TURN THE WHEEL</span>
                 </button>
                 <p class="opening-footer">A new voyage begins with a blessing</p>
