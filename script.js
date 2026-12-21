@@ -105,3 +105,34 @@ if (weddingCountdown) {
   updateCountdown();
   window.setInterval(updateCountdown, 1_000);
 }
+
+const petalLayer = document.querySelector("#petalLayer");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastPetalBurst = 0;
+let lastPetalScrollTop = 0;
+
+scrollRegion.addEventListener("scroll", () => {
+  if (!petalLayer || !invitationShell.classList.contains("is-open") || prefersReducedMotion) return;
+  const currentScrollTop = scrollRegion.scrollTop;
+  if (Math.abs(currentScrollTop - lastPetalScrollTop) < 72) return;
+
+  const now = performance.now();
+  if (now - lastPetalBurst < 460) return;
+  lastPetalBurst = now;
+  lastPetalScrollTop = currentScrollTop;
+
+  const dropDistance = petalLayer.clientHeight + 48;
+  for (let index = 0; index < 8; index += 1) {
+    const petal = document.createElement("span");
+    petal.className = "gold-petal";
+    petal.style.left = `${4 + Math.random() * 92}%`;
+    petal.style.setProperty("--petal-drop", `${dropDistance}px`);
+    petal.style.setProperty("--petal-drift", `${Math.round(Math.random() * 180 - 90)}px`);
+    petal.style.setProperty("--petal-spin", `${Math.round(Math.random() * 720 - 360)}deg`);
+    petal.style.setProperty("--petal-scale", (0.7 + Math.random() * 0.7).toFixed(2));
+    petal.style.setProperty("--fall-time", `${(1.8 + Math.random() * 0.9).toFixed(2)}s`);
+    petal.style.setProperty("--fall-delay", `${Math.round(Math.random() * 220)}ms`);
+    petal.addEventListener("animationend", () => petal.remove(), { once: true });
+    petalLayer.append(petal);
+  }
+});

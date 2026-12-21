@@ -6,4 +6,6 @@ The ceremony section keeps the day and year on separate lines, reserves a framed
 
 The supplied song starts when the wheel is turned. A mute control stays in the bottom navigation after opening.
 
+Scrolling the opened invitation triggers a brief fall of gold petals across the fixed frame.
+
 Open `index.html` in a browser to view the invitation. The page includes the family compliments and contact links, and loads Cormorant Garamond and DM Sans from Google Fonts with local system fallbacks.
