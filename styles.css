@@ -37,15 +37,6 @@ button { cursor: pointer; }
 .topbar-title { color: var(--paper-dim); font-size: 10px; }
 .topbar-note { margin-left: auto; color: var(--gold-light); font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
 .experience { position: relative; display: flex; min-height: 0; flex: 1; }
-.side-rail { position: relative; z-index: 4; display: none; flex: 0 0 58px; flex-direction: column; align-items: center; justify-content: center; gap: 13px; border-right: 1px solid rgba(195,166,108,.15); color: var(--gold); }
-.experience.is-open .side-rail { display: flex; }
-.rail-label, .rail-number, .rail-date { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .18em; font-size: 7px; }
-.rail-label { color: var(--paper-dim); }.rail-number { color: #a99a7c; font-size: 6px; }
-.rail-line { width: 1px; height: 66px; background: linear-gradient(var(--gold), transparent); }
-.rail-dots { display: flex; flex-direction: column; gap: 8px; margin-top: 7px; }
-.rail-dots i { width: 4px; height: 4px; border: 1px solid var(--gold); border-radius: 50%; opacity: .45; transition: background .2s, opacity .2s, transform .2s; }
-.rail-dots i.active { transform: scale(1.35); background: var(--gold); opacity: 1; }
-.rail-date { margin-top: 18px; color: #9c8b6a; font-size: 6px; }
 .scroll-region { min-width: 0; flex: 1; height: 100%; overflow: hidden; overscroll-behavior: contain; scrollbar-color: rgba(195,166,108,.45) transparent; scrollbar-width: thin; scroll-padding-top: 18px; }
 .experience.is-open .scroll-region { overflow: auto; }
 .scroll-region::-webkit-scrollbar { width: 7px; }.scroll-region::-webkit-scrollbar-thumb { border: 2px solid var(--navy); border-radius: 8px; background: rgba(195,166,108,.44); }.scroll-region::-webkit-scrollbar-track { background: transparent; }
@@ -115,7 +106,7 @@ button { cursor: pointer; }
 }
 @media (max-width: 700px) {
   .invitation-shell { width: 100%; height: 100dvh; min-height: 460px; margin: 0; border-width: 0; }
-  .side-rail { display: none; }.bottom-nav { flex-basis: 49px; justify-content: space-around; gap: 0; padding: 0 45px 0 5px; }.bottom-nav a { font-size: 7px; letter-spacing: .08em; }.bottom-nav a span { margin-right: 3px; font-size: 11px; }.sound-toggle { right: 8px; padding: 7px; }.sound-label { display: none; }
+  .bottom-nav { flex-basis: 49px; justify-content: space-around; gap: 0; padding: 0 45px 0 5px; }.bottom-nav a { font-size: 7px; letter-spacing: .08em; }.bottom-nav a span { margin-right: 3px; font-size: 11px; }.sound-toggle { right: 8px; padding: 7px; }.sound-label { display: none; }
   .section { padding-right: 24px; padding-left: 24px; }.hero { min-height: 510px; padding: 10px; }.hero-media { min-height: 420px; }.opening-cover::before { inset: 18px; }.opening-compass { width: clamp(205px, 61vw, 255px); }.opening-kicker { font-size: 8px; }.opening-footer { margin-top: 24px; font-size: 13px; }.hero-overline { gap: 9px; margin-bottom: 35px; font-size: 13px; }.hero-copy h1 { font-size: clamp(56px, 15vw, 82px); }.hero-caption { margin-top: 17px; font-size: 15px; }.scroll-cue { gap: 8px; font-size: 8px; }.scroll-cue i { width: 23px; height: 23px; }.hero-footer { flex-basis: 32px; padding: 0 7px; font-size: 6px; }.hero-footer > span:last-child { letter-spacing: .1em; }
   .section-index { top: 21px; left: 25px; font-size: 6px; }.section-index i { width: 21px; }.intro { min-height: 570px; }.intro-inner { padding-top: 33px; }.intro h2, .ceremony h2, .families-heading h2 { font-size: clamp(39px, 11vw, 54px); }.body-copy { max-width: 340px; font-size: 15px; }.section-footnote { right: 24px; bottom: 19px; left: 24px; font-size: 6px; }
   .ceremony { min-height: 940px; padding-top: 54px; padding-bottom: 54px; gap: 16px; }.ceremony-details { width: min(100%, 355px); grid-template-columns: 1fr; gap: 16px; }.date-card { height: 228px; padding-right: 20px; padding-left: 20px; }.date-card-main { gap: 11px; margin-top: 10px; }.date-card-main strong { font-size: 54px; line-height: .96; }.date-card-divider { margin-top: 5px; margin-bottom: 8px; }.date-card-window { font-size: 10px; }.photo-placeholder { min-height: 154px; }.countdown { gap: 7px; }.countdown-unit { width: 69px; padding: 7px 3px; }.countdown-unit strong { font-size: 25px; }.venue-block { gap: 11px; width: min(100%, 355px); margin-top: 12px; }.venue-block h3 { font-size: 20px; }.address { font-size: 9px; }.map-link { gap: 4px; font-size: 8px; }.compliments-names { gap: 4px; font-size: 17px; }

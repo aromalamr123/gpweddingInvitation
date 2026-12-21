@@ -1,19 +1,14 @@
 const scrollRegion = document.querySelector("#invitationScroll");
 const sections = [...document.querySelectorAll(".scroll-region .section:not(#welcome)")];
 const navLinks = [...document.querySelectorAll(".bottom-nav a")];
-const railDots = [...document.querySelectorAll(".rail-dots i")];
 
 const setActiveSection = (activeId) => {
-  const activeIndex = sections.findIndex((section) => section.id === activeId);
   navLinks.forEach((link) => {
     const active = link.getAttribute("href") === `#${activeId}`;
     link.classList.toggle("active", active);
     if (active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
-  railDots.forEach((dot, index) => dot.classList.toggle("active", index === activeIndex));
-  const railNumber = document.querySelector(".rail-number");
-  if (railNumber && activeIndex >= 0) railNumber.textContent = `${String(activeIndex + 1).padStart(2, "0")} — 04`;
 };
 
 const sectionObserver = new IntersectionObserver((entries) => {
