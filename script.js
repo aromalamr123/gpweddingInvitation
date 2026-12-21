@@ -30,12 +30,30 @@ const openingCover = document.querySelector("#openingCover");
 const experience = document.querySelector(".experience");
 const invitationShell = document.querySelector(".invitation-shell");
 const openInvitationButton = document.querySelector(".opening-compass");
+const invitationSong = document.querySelector("#invitationSong");
+const soundToggle = document.querySelector("#soundToggle");
+
+const updateSoundToggle = () => {
+  if (!invitationSong || !soundToggle) return;
+  const isPlaying = !invitationSong.paused;
+  const label = soundToggle.querySelector(".sound-label");
+  const action = !isPlaying ? "Play" : invitationSong.muted ? "Unmute" : "Mute";
+  if (label) label.textContent = action.toUpperCase();
+  soundToggle.setAttribute("aria-label", `${action} invitation music`);
+  soundToggle.title = `${action} invitation music`;
+  soundToggle.setAttribute("aria-pressed", String(invitationSong.muted));
+};
+
 openInvitationButton?.addEventListener("click", () => {
   if (!heroMedia || !openingCover) return;
   heroMedia.classList.add("is-open");
   openingCover.setAttribute("aria-hidden", "true");
   document.querySelector("#heroReveal")?.setAttribute("aria-hidden", "false");
   openInvitationButton.disabled = true;
+  if (invitationSong) {
+    invitationSong.volume = 0.55;
+    invitationSong.play().then(updateSoundToggle).catch(updateSoundToggle);
+  }
   window.setTimeout(() => {
     openingCover.remove();
     experience?.classList.add("is-open");
@@ -43,6 +61,21 @@ openInvitationButton?.addEventListener("click", () => {
     document.querySelector(".hero-copy h1")?.focus({ preventScroll: true });
   }, 850);
 });
+
+soundToggle?.addEventListener("click", () => {
+  if (!invitationSong) return;
+  if (invitationSong.paused) {
+    invitationSong.muted = false;
+    invitationSong.play().then(updateSoundToggle).catch(updateSoundToggle);
+    return;
+  }
+  invitationSong.muted = !invitationSong.muted;
+  updateSoundToggle();
+});
+
+invitationSong?.addEventListener("play", updateSoundToggle);
+invitationSong?.addEventListener("pause", updateSoundToggle);
+invitationSong?.addEventListener("volumechange", updateSoundToggle);
 
 setActiveSection("welcome");
 
