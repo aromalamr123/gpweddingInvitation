@@ -1,133 +1,195 @@
-const scrollRegion = document.querySelector("#invitationScroll");
-const sections = [...document.querySelectorAll(".scroll-region .section:not(#welcome)")];
-const navLinks = [...document.querySelectorAll(".bottom-nav a")];
+const root = document.documentElement;
+const $ = (selector) => document.querySelector(selector);
+const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const setActiveSection = (activeId) => {
-  navLinks.forEach((link) => {
-    const active = link.getAttribute("href") === `#${activeId}`;
-    link.classList.toggle("active", active);
-    if (active) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
+/* ---------- Music ---------- */
+const song = $("#invitationSong");
+const soundToggle = $("#soundToggle");
+const showSoundState = () => {
+  const playing = !song.paused && !song.muted;
+  soundToggle.classList.toggle("is-playing", playing);
+  soundToggle.setAttribute("aria-label", playing ? "Mute invitation music" : "Play invitation music");
+};
+const startSong = () => {
+  song.volume = 0.55;
+  return song.play().then(showSoundState, showSoundState);
+};
+soundToggle.addEventListener("click", () => {
+  if (song.paused) {
+    song.muted = false;
+    startSong();
+  } else {
+    song.muted = !song.muted;
+  }
+});
+["play", "pause", "volumechange"].forEach((type) => song.addEventListener(type, showSoundState));
+
+/* ---------- Petals ---------- */
+const petals = $("#petals");
+const scatterPetals = (count, edgesOnly = false) => {
+  if (calmMotion) return;
+  for (let index = 0; index < count; index += 1) {
+    const petal = new Image();
+    petal.src = "assets/petal.svg";
+    petal.alt = "";
+    const across = Math.random() * 96;
+    petal.style.left = `${edgesOnly ? (across < 48 ? across / 4 : 84 + (across - 48) / 4) : across}%`; // keep text clear while reading
+    petal.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * (edgesOnly ? 40 : 140))}px`);
+    petal.style.setProperty("--spin", `${Math.round(Math.random() * 900 - 450)}deg`);
+    petal.style.setProperty("--size", (0.6 + Math.random() * 0.7).toFixed(2));
+    petal.style.setProperty("--time", `${(4 + Math.random() * 3).toFixed(2)}s`);
+    petal.style.setProperty("--delay", `${(Math.random() * 1.4).toFixed(2)}s`);
+    petal.addEventListener("animationend", () => petal.remove(), { once: true });
+    petals.append(petal);
+  }
 };
 
-const sectionObserver = new IntersectionObserver((entries) => {
-  const visibleSections = entries
-    .filter((entry) => entry.isIntersecting)
-    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-  if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
-}, { root: scrollRegion, threshold: [0.2, 0.45, 0.7] });
+/* ---------- The ship's wheel ----------
+   Drag it round, or tap it. Turning it steers the two swans together. */
+const wheel = $("#wheel");
+const TURN_TO_OPEN = 270;
+let angle = 0;
+let drag = null;
+let opened = false;
+let steering = false;
 
-sections.forEach((section) => sectionObserver.observe(section));
-
-const heroMedia = document.querySelector("#heroMedia");
-const openingCover = document.querySelector("#openingCover");
-const experience = document.querySelector(".experience");
-const invitationShell = document.querySelector(".invitation-shell");
-const openInvitationButton = document.querySelector(".opening-compass");
-const invitationSong = document.querySelector("#invitationSong");
-const soundToggle = document.querySelector("#soundToggle");
-
-const updateSoundToggle = () => {
-  if (!invitationSong || !soundToggle) return;
-  const isPlaying = !invitationSong.paused;
-  const label = soundToggle.querySelector(".sound-label");
-  const action = !isPlaying ? "Play" : invitationSong.muted ? "Unmute" : "Mute";
-  if (label) label.textContent = action.toUpperCase();
-  soundToggle.setAttribute("aria-label", `${action} invitation music`);
-  soundToggle.title = `${action} invitation music`;
-  soundToggle.setAttribute("aria-pressed", String(invitationSong.muted));
+const steer = (degrees) => {
+  angle = degrees;
+  root.style.setProperty("--turn", `${degrees}deg`);
+  root.style.setProperty("--p", Math.min(1, Math.abs(degrees) / TURN_TO_OPEN).toFixed(4));
 };
 
-openInvitationButton?.addEventListener("click", () => {
-  if (!heroMedia || !openingCover) return;
-  heroMedia.classList.add("is-open");
-  openingCover.setAttribute("aria-hidden", "true");
-  document.querySelector("#heroReveal")?.setAttribute("aria-hidden", "false");
-  openInvitationButton.disabled = true;
-  if (invitationSong) {
-    invitationSong.volume = 0.55;
-    invitationSong.play().then(updateSoundToggle).catch(updateSoundToggle);
-  }
-  window.setTimeout(() => {
-    openingCover.remove();
-    experience?.classList.add("is-open");
-    invitationShell?.classList.add("is-open");
-    document.querySelector(".hero-copy h1")?.focus({ preventScroll: true });
-  }, 850);
-});
+const openInvitation = () => {
+  if (opened) return;
+  opened = true;
+  wheel.disabled = true;
+  root.classList.remove("is-closed");
+  root.classList.add("is-ringing");
+  startSong();
+  scatterPetals(22);
+  $("#names h1").focus({ preventScroll: true });
+  window.setTimeout(() => root.classList.remove("is-ringing"), 2900);
+};
 
-soundToggle?.addEventListener("click", () => {
-  if (!invitationSong) return;
-  if (invitationSong.paused) {
-    invitationSong.muted = false;
-    invitationSong.play().then(updateSoundToggle).catch(updateSoundToggle);
-    return;
-  }
-  invitationSong.muted = !invitationSong.muted;
-  updateSoundToggle();
-});
-
-invitationSong?.addEventListener("play", updateSoundToggle);
-invitationSong?.addEventListener("pause", updateSoundToggle);
-invitationSong?.addEventListener("volumechange", updateSoundToggle);
-
-setActiveSection("welcome");
-
-const weddingCountdown = document.querySelector("#weddingCountdown");
-if (weddingCountdown) {
-  const targetTime = Date.parse(weddingCountdown.dataset.target);
-  const countdownFields = {
-    days: document.querySelector("#countdownDays"),
-    hours: document.querySelector("#countdownHours"),
-    minutes: document.querySelector("#countdownMinutes"),
-    seconds: document.querySelector("#countdownSeconds"),
-  };
-  const updateCountdown = () => {
-    const remaining = Math.max(0, targetTime - Date.now());
-    const days = Math.floor(remaining / 86_400_000);
-    const hours = Math.floor((remaining % 86_400_000) / 3_600_000);
-    const minutes = Math.floor((remaining % 3_600_000) / 60_000);
-    const seconds = Math.floor((remaining % 60_000) / 1_000);
-    countdownFields.days.textContent = String(days).padStart(2, "0");
-    countdownFields.hours.textContent = String(hours).padStart(2, "0");
-    countdownFields.minutes.textContent = String(minutes).padStart(2, "0");
-    countdownFields.seconds.textContent = String(seconds).padStart(2, "0");
-    if (remaining === 0) {
-      document.querySelector(".countdown-panel .eyebrow").textContent = "The celebration is underway";
+const glideTo = (target, duration, done) => {
+  steering = true;
+  const from = angle;
+  const start = performance.now();
+  const step = (now) => {
+    const t = calmMotion ? 1 : Math.min(1, Math.max(0, (now - start) / duration));
+    steer(from + (target - from) * (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2));
+    if (t < 1) window.requestAnimationFrame(step);
+    else {
+      steering = false;
+      done?.();
     }
   };
-  updateCountdown();
-  window.setInterval(updateCountdown, 1_000);
-}
+  window.requestAnimationFrame(step);
+};
 
-const petalLayer = document.querySelector("#petalLayer");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let lastPetalBurst = 0;
-let lastPetalScrollTop = 0;
+const pointerAngle = (event) => {
+  const box = wheel.getBoundingClientRect();
+  return Math.atan2(event.clientY - box.top - box.height / 2, event.clientX - box.left - box.width / 2) * 180 / Math.PI;
+};
 
-scrollRegion.addEventListener("scroll", () => {
-  if (!petalLayer || !invitationShell.classList.contains("is-open") || prefersReducedMotion) return;
-  const currentScrollTop = scrollRegion.scrollTop;
-  if (Math.abs(currentScrollTop - lastPetalScrollTop) < 72) return;
-
-  const now = performance.now();
-  if (now - lastPetalBurst < 460) return;
-  lastPetalBurst = now;
-  lastPetalScrollTop = currentScrollTop;
-
-  const dropDistance = petalLayer.clientHeight + 48;
-  for (let index = 0; index < 8; index += 1) {
-    const petal = document.createElement("span");
-    petal.className = "gold-petal";
-    petal.style.left = `${4 + Math.random() * 92}%`;
-    petal.style.setProperty("--petal-drop", `${dropDistance}px`);
-    petal.style.setProperty("--petal-drift", `${Math.round(Math.random() * 180 - 90)}px`);
-    petal.style.setProperty("--petal-spin", `${Math.round(Math.random() * 720 - 360)}deg`);
-    petal.style.setProperty("--petal-scale", (0.7 + Math.random() * 0.7).toFixed(2));
-    petal.style.setProperty("--fall-time", `${(1.8 + Math.random() * 0.9).toFixed(2)}s`);
-    petal.style.setProperty("--fall-delay", `${Math.round(Math.random() * 220)}ms`);
-    petal.addEventListener("animationend", () => petal.remove(), { once: true });
-    petalLayer.append(petal);
-  }
+wheel.classList.add("is-idle");
+wheel.addEventListener("pointerdown", (event) => {
+  if (opened || steering) return;
+  wheel.classList.remove("is-idle");
+  wheel.setPointerCapture(event.pointerId);
+  drag = { last: pointerAngle(event), travelled: 0 };
 });
+wheel.addEventListener("pointermove", (event) => {
+  if (!drag || opened) return;
+  const now = pointerAngle(event);
+  const delta = ((now - drag.last + 540) % 360) - 180;
+  drag.last = now;
+  drag.travelled += Math.abs(delta);
+  steer(angle + delta);
+  if (Math.abs(angle) >= TURN_TO_OPEN) openInvitation();
+});
+const release = () => {
+  if (!drag) return;
+  const { travelled } = drag;
+  drag = null;
+  if (opened) {
+    if (song.paused) startSong(); // some browsers only allow sound once the finger lifts
+    return;
+  }
+  if (travelled < 8) return; // a tap: the click handler takes it from here
+  if (Math.abs(angle) > 80) {
+    startSong();
+    glideTo(Math.sign(angle) * TURN_TO_OPEN, 1100, openInvitation);
+  } else {
+    glideTo(0, 600, () => wheel.classList.add("is-idle"));
+    $("#wheelHint").textContent = "Keep turning, or tap the wheel";
+  }
+};
+wheel.addEventListener("pointerup", release);
+wheel.addEventListener("pointercancel", release);
+wheel.addEventListener("click", () => {
+  if (opened || steering) return;
+  wheel.classList.remove("is-idle");
+  startSong();
+  glideTo(360, 2400, openInvitation);
+});
+
+/* ---------- Scroll: reveals, compass heading, the ship's passage ---------- */
+const risers = document.querySelectorAll(".rise");
+const seen = new IntersectionObserver((entries) => {
+  entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+    entry.target.classList.add("is-seen");
+    seen.unobserve(entry.target);
+  });
+}, { rootMargin: "0px 0px -12% 0px" });
+risers.forEach((element) => seen.observe(element));
+
+const dockLinks = [...document.querySelectorAll(".dock a")];
+const current = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    const link = dockLinks.find((item) => item.hash === `#${entry.target.id}`);
+    if (!link) return;
+    if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+}, { rootMargin: "-50% 0px -49.9% 0px" });
+document.querySelectorAll("main > section").forEach((section) => current.observe(section));
+
+const compassRing = $("#compassRing");
+const seascape = $("#seascape");
+let framePending = false;
+let petalMark = 0;
+const passage = (element) => {
+  const box = element.getBoundingClientRect();
+  return Math.min(1, Math.max(0, (window.innerHeight - box.top) / (window.innerHeight + box.height)));
+};
+const onScroll = () => {
+  framePending = false;
+  if (!calmMotion) {
+    compassRing.style.setProperty("--heading", `${((passage(compassRing) - 0.5) * 150).toFixed(1)}deg`);
+    seascape.style.setProperty("--sail", `${(passage(seascape) * 60 - 46).toFixed(2)}vw`);
+  }
+  if (Math.abs(window.scrollY - petalMark) > window.innerHeight * 0.8) {
+    petalMark = window.scrollY;
+    if (petals.childElementCount < 8) scatterPetals(5, true);
+  }
+};
+window.addEventListener("scroll", () => {
+  if (framePending) return;
+  framePending = true;
+  window.requestAnimationFrame(onScroll);
+}, { passive: true });
+
+/* ---------- Countdown ---------- */
+const targetTime = Date.parse($("#weddingCountdown").dataset.target);
+const pad = (value) => String(value).padStart(2, "0");
+const updateCountdown = () => {
+  const remaining = Math.max(0, targetTime - Date.now());
+  $("#countdownDays").textContent = pad(Math.floor(remaining / 86_400_000));
+  $("#countdownHours").textContent = pad(Math.floor((remaining % 86_400_000) / 3_600_000));
+  $("#countdownMinutes").textContent = pad(Math.floor((remaining % 3_600_000) / 60_000));
+  $("#countdownSeconds").textContent = pad(Math.floor((remaining % 60_000) / 1_000));
+  if (remaining === 0) $("#countdownLabel").textContent = "The celebration is underway";
+};
+updateCountdown();
+window.setInterval(updateCountdown, 1_000);

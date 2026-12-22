@@ -1,11 +1,9 @@
-# Greeshma & Prasanth — Wedding Invitation
+# Greeshma & Prasanth: Wedding Invitation (swan pichwai design)
 
-A responsive, single-page digital invitation. The outer frame stays in place while the invitation sections scroll inside it. The first screen is a custom SVG nautical wheel, used as the click target for the invitation reveal. The wheel turns as the invitation opens, and the page has no video playback.
+A responsive, single-page digital invitation painted in the style of a pichwai: a temple arch, a lotus pond and a pair of swans. Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browser to view it.
 
-The ceremony section keeps the day and year on separate lines, reserves a framed space for the couple's photo, and counts down to the muhurtham in India time.
-
-The supplied song starts when the wheel is turned. A mute control stays in the bottom navigation after opening.
-
-Scrolling the opened invitation triggers a brief fall of gold petals across the fixed frame.
-
-Open `index.html` in a browser to view the invitation. The page includes the family compliments and contact links, and loads Cormorant Garamond and DM Sans from Google Fonts with local system fallbacks.
+- **Opening:** guests drag or tap the ship's wheel. Turning it steers the two swans together, then the invitation opens, the bells ring and the song starts. The music button stays in the bottom bar.
+- **Artwork:** every illustration is an original SVG in `assets/`.
+- **Couple portrait:** the framed swans in the ceremony section hold the place of a photograph. The comment beside `.portrait` in `index.html` shows the one line to swap in.
+- **Countdown:** counts to the muhurtham in India time, set by `data-target` in `index.html`.
+- **Fonts:** Elsie, Elsie Swash Caps, Tiro Devanagari Sanskrit and Noto Serif Malayalam (SIL Open Font License), served from `assets/fonts/`. The Malayalam file holds only the letters of the opening invocation, so changing that line needs a new font file.
