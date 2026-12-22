@@ -144,6 +144,76 @@ const seen = new IntersectionObserver((entries) => {
 }, { rootMargin: "0px 0px -12% 0px" });
 risers.forEach((element) => seen.observe(element));
 
+/* ---------- The invitation wording, decoded from 0s, 1s and code symbols ---------- */
+const decodeWording = (copy) => {
+  const SYMBOLS = "01{}<>/=;[]()#&+01";
+  const LENGTH = 5.6; // seconds
+  // The real words stay in the page for screen readers; a stand-in on top plays the animation
+  const words = document.createElement("div");
+  words.append(...copy.childNodes);
+  const cipher = words.cloneNode(true);
+  cipher.className = "cipher";
+  cipher.setAttribute("aria-hidden", "true");
+  cipher.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+  words.style.opacity = 0;
+  copy.append(words, cipher);
+
+  const letters = [];
+  const split = (node) => {
+    if (node.nodeType !== Node.TEXT_NODE) return [...node.childNodes].forEach(split);
+    const pieces = node.data.split(/(\s+)/).map((piece) => {
+      if (!piece.trim()) return piece;
+      const word = document.createElement("span"); // keeps line breaks between words only
+      word.className = "cipher-word";
+      for (const character of piece) {
+        const letter = document.createElement("span");
+        letter.className = "cipher-letter";
+        letter.append(document.createElement("span"));
+        letter.firstChild.textContent = character;
+        word.append(letter);
+        letters.push(letter);
+      }
+      return word;
+    });
+    node.replaceWith(...pieces);
+  };
+  split(cipher);
+
+  const chance = letters.map((_, index) => ((index * 7919) % 101) / 101);
+  const draw = (time) => letters.forEach((letter, index) => {
+    const solvedAt = 0.9 + (index / letters.length) * 3 + chance[index] * 1.2;
+    const solved = Math.max(0, Math.min(1, (time - solvedAt) / 0.25));
+    letter.firstChild.style.opacity = solved;
+    letter.style.setProperty("--symbol", 1 - solved);
+    const symbol = SYMBOLS[Math.floor(chance[index] * 97 + time * (5 + chance[index] * 7)) % SYMBOLS.length];
+    if (solved < 1 && letter.dataset.symbol !== symbol) letter.dataset.symbol = symbol;
+  });
+  draw(0);
+
+  let began = 0;
+  let finished = false;
+  const finish = () => {
+    finished = true;
+    cipher.remove();
+    words.style.opacity = "";
+  };
+  const frame = (now) => {
+    if (finished) return;
+    const time = Math.max(0, now - began) / 1000;
+    if (time > LENGTH) return finish();
+    draw(time);
+    requestAnimationFrame(frame);
+  };
+  copy.addEventListener("click", () => { if (began && !finished) finish(); }); // a tap skips to the words
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    began = performance.now();
+    requestAnimationFrame(frame);
+  }, { threshold: 0.45 }).observe(copy);
+};
+if (!calmMotion) decodeWording($(".deep-copy"));
+
 const dockLinks = [...document.querySelectorAll(".dock a")];
 const current = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
