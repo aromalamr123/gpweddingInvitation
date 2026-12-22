@@ -5,7 +5,6 @@
 @font-face { font-family: "Tiro"; font-style: normal; font-display: swap; src: url("assets/fonts/tiro-regular.woff2") format("woff2"); }
 @font-face { font-family: "Tiro"; font-style: italic; font-display: swap; src: url("assets/fonts/tiro-italic.woff2") format("woff2"); }
 @font-face { font-family: "Code Symbols"; font-display: swap; src: url("assets/fonts/code-symbols.woff2") format("woff2"); }
-@font-face { font-family: "Invocation"; font-display: swap; src: url("assets/fonts/malayalam-invocation.woff2") format("woff2"); }
 
 :root {
   --wall: #fcf1da;
@@ -78,7 +77,6 @@ section { position: relative; overflow: hidden; }
 
 .opening, .names { position: absolute; z-index: 4; inset: 0 var(--pillar); display: flex; flex-direction: column; align-items: center; text-align: center; }
 .opening { top: max(48vw, 21vh); bottom: calc(20vh + var(--dock)); justify-content: center; gap: 1.8vh; transition: opacity .7s ease, visibility 0s .7s; }
-.invocation { font: 500 22px/1.5 "Invocation", "Noto Serif Malayalam", serif; color: var(--madder); }
 .wheel { width: min(66vw, 38vh, 380px); aspect-ratio: 1; flex: none; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 12px 12px rgba(110, 66, 24, .3)); transition: scale .9s cubic-bezier(.3, 0, .3, 1); }
 .wheel:active { cursor: grabbing; }
 .wheel img { width: 100%; user-select: none; -webkit-user-drag: none; rotate: var(--turn, 0deg); }
@@ -222,7 +220,7 @@ html:not(.js) .opening { display: none; }
   .family-knot { align-self: center; width: 240px; margin: 0 -25px; position: relative; z-index: 1; }
   .farewell-list { grid-auto-flow: column; gap: 90px; }
 }
-@media (min-width: 600px) { .wheel-hint, .names-lead, .names-invite { font-size: 23px; } .invocation { font-size: 28px; } }
+@media (min-width: 600px) { .wheel-hint, .names-lead, .names-invite { font-size: 23px; } }
 
 /* Wide screens: the broad arch, with room for more bells */
 @media (min-aspect-ratio: 5/4) {
@@ -241,7 +239,7 @@ html:not(.js) .opening { display: none; }
   
 }
 @media (max-width: 380px) { .dock { padding-inline: 2px; } .dock a { font-size: 14px; } .sound { max-width: 46px; } }
-@media (max-height: 700px) { .invocation { display: none; } .scroll-cue { display: none; } }
+@media (max-height: 700px) { .scroll-cue { display: none; } }
 /* Phones held sideways */
 @media (min-aspect-ratio: 5/4) and (max-height: 560px) {
   .hero { min-height: 0; }

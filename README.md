@@ -7,4 +7,4 @@ A responsive, single-page digital invitation painted in the style of a pichwai: 
 - **Artwork:** every illustration is an original SVG in `assets/`.
 - **Couple portrait:** the framed swans in the ceremony section hold the place of a photograph. The comment beside `.portrait` in `index.html` shows the one line to swap in.
 - **Countdown:** counts to the muhurtham in India time, set by `data-target` in `index.html`.
-- **Fonts:** Elsie, Elsie Swash Caps, Tiro Devanagari Sanskrit and Noto Serif Malayalam, plus the code symbols from JetBrains Mono (all SIL Open Font License), served from `assets/fonts/`. The Malayalam file holds only the letters of the opening invocation, so changing that line needs a new font file.
+- **Fonts:** Elsie, Elsie Swash Caps and Tiro Devanagari Sanskrit, plus the code symbols from JetBrains Mono (all SIL Open Font License), served from `assets/fonts/`.
