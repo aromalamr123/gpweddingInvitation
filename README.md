@@ -1,11 +1,13 @@
 # Greeshma & Prasanth — Wedding Invitation
 
-A responsive, single-page digital invitation. The outer frame stays in place while the invitation sections scroll inside it. The first screen is a custom SVG nautical wheel, used as the click target for the invitation reveal. The wheel turns as the invitation opens, and the page has no video playback.
+A responsive, single-page digital invitation. This branch, `design-1-marigold`, sets it at a Hindu temple doorway dressed with marigold garlands, mango leaves and brass lamps.
 
-The ceremony section keeps the day and year on separate lines, reserves a framed space for the couple's photo, and counts down to the muhurtham in India time.
+The ship's wheel is mounted on the temple doors. Dragging or tapping it spins the wheel, swings the doors open, lights the lamps and starts the song. The wheel then docks in the bottom navigation, steers as the page scrolls, and returns to the top when tapped.
 
-The supplied song starts when the wheel is turned. A mute control stays in the bottom navigation after opening.
+Maritime details: rope mouldings, compass roses, anchor panels on the doors, and a closing scene of a merchant ship at dusk among floating diyas.
 
-Scrolling the opened invitation triggers a brief fall of gold petals across the fixed frame.
+The artwork in `assets/` was made for this invitation and the fonts are bundled, so nothing loads from another site. The countdown runs to the muhurtham in India time.
 
-Open `index.html` in a browser to view the invitation. The page includes the family compliments and contact links, and loads Cormorant Garamond and DM Sans from Google Fonts with local system fallbacks.
+To add the couple's photo, save it as `assets/couple.jpg` and follow the comment in the `portrait-inner` block of `index.html`.
+
+Open `index.html` in a browser to view the invitation.

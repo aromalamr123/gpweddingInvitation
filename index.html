@@ -3,141 +3,159 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101c25" />
-    <meta name="description" content="A wedding invitation for Greeshma, February 7, 2027." />
+    <meta name="theme-color" content="#3d070d" />
+    <meta name="description" content="Wedding invitation of Greeshma and Prasanth, Sunday 7 February 2027, Kollam." />
     <title>Greeshma · A Wedding Invitation</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" href="assets/fonts/rozha-one.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <main class="invitation-shell" aria-label="Greeshma's wedding invitation">
-      <div class="shell-grain" aria-hidden="true"></div>
-      <div class="experience">
-        <div class="scroll-region" id="invitationScroll">
-          <section class="hero section" id="welcome">
-            <div class="hero-media" id="heroMedia">
-              <div class="opening-cover" id="openingCover">
-                <p class="opening-kicker">A WEDDING INVITATION</p>
-                <button class="opening-compass" type="button" aria-label="Turn the nautical wheel to open the invitation">
-                  <svg class="ship-wheel" viewBox="0 0 300 300" role="img" aria-label="Illustrated brass nautical wheel">
-                    <defs>
-                      <linearGradient id="wheelBrass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d79a"/><stop offset=".35" stop-color="#98703a"/><stop offset=".58" stop-color="#e4c47e"/><stop offset="1" stop-color="#70502d"/></linearGradient>
-                      <radialGradient id="wheelHub"><stop stop-color="#f0d897"/><stop offset=".55" stop-color="#a47b43"/><stop offset="1" stop-color="#4c3c27"/></radialGradient>
-                      <g id="wheelSpoke" fill="url(#wheelBrass)" stroke="#4d3d28" stroke-width="2">
-                        <path d="M144 151 143 72q0-7 7-7t7 7l-1 79z"/>
-                        <path d="M145 70 144 42q0-9 6-12 6 3 6 12l-1 28z"/>
-                        <circle cx="150" cy="31" r="10"/>
-                        <circle cx="150" cy="31" r="4" fill="#d7b771" stroke="#58472e"/>
-                      </g>
-                    </defs>
-                    <circle cx="150" cy="150" r="115" fill="#101b23" fill-opacity=".45" stroke="url(#wheelBrass)" stroke-width="2"/>
-                    <circle cx="150" cy="150" r="105" fill="none" stroke="url(#wheelBrass)" stroke-width="3" stroke-dasharray="2 5"/>
-                    <circle cx="150" cy="150" r="91" fill="#17252a" stroke="url(#wheelBrass)" stroke-width="16"/>
-                    <circle cx="150" cy="150" r="83" fill="none" stroke="#e6cc8e" stroke-opacity=".6" stroke-width="1.5"/>
-                    <circle cx="150" cy="150" r="73" fill="none" stroke="#9f804c" stroke-opacity=".42" stroke-width="1"/>
-                    <use href="#wheelSpoke"/><use href="#wheelSpoke" transform="rotate(45 150 150)"/><use href="#wheelSpoke" transform="rotate(90 150 150)"/><use href="#wheelSpoke" transform="rotate(135 150 150)"/>
-                    <use href="#wheelSpoke" transform="rotate(180 150 150)"/><use href="#wheelSpoke" transform="rotate(225 150 150)"/><use href="#wheelSpoke" transform="rotate(270 150 150)"/><use href="#wheelSpoke" transform="rotate(315 150 150)"/>
-                    <circle cx="150" cy="150" r="31" fill="url(#wheelHub)" stroke="#e8d093" stroke-width="2"/>
-                    <circle cx="150" cy="150" r="21" fill="none" stroke="#634c2d" stroke-width="2"/>
-                    <circle cx="150" cy="150" r="10" fill="#5c472d" stroke="#efd99f" stroke-width="2"/>
-                    <circle cx="150" cy="150" r="3" fill="#f4e1ac"/>
-                    <text x="150" y="17" text-anchor="middle">N</text><text x="283" y="154" text-anchor="middle">E</text>
-                    <text x="150" y="294" text-anchor="middle">S</text><text x="17" y="154" text-anchor="middle">W</text>
-                  </svg>
-                  <span class="wheel-callout">TURN THE WHEEL</span>
-                </button>
-                <p class="opening-footer">A new voyage begins with a blessing</p>
-              </div>
-              <div class="hero-reveal" id="heroReveal" aria-hidden="true" aria-live="polite">
-                <p class="hero-overline">Together with their families</p>
-                <div class="hero-copy">
-                  <p class="eyebrow">Invite you to celebrate their wedding</p>
-                  <h1 tabindex="-1"><span>Greeshma</span><em>and</em><span>Prasanth</span></h1>
-                  <p class="hero-caption">Two hearts, one beautiful voyage</p>
-                </div>
-                <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation"><span>DISCOVER THE INVITATION</span><i>↓</i></a>
-              </div>
-              <div class="corner-ornament top-left" aria-hidden="true">✦</div><div class="corner-ornament top-right" aria-hidden="true">✦</div>
-              <span class="frame-square frame-square-top" aria-hidden="true"></span><span class="frame-square frame-square-bottom" aria-hidden="true"></span>
-            </div>
-            <div class="hero-footer"><span>A BLESSED UNION</span><span class="footer-compass">N <b>✥</b> S</span><span>AN INVITATION TO CELEBRATE</span></div>
-          </section>
-
-          <section class="intro section" id="invitation">
-            <div class="invitation-frame" aria-hidden="true"></div>
-            <div class="section-index"><span>01</span><i></i><span>THE INVITATION</span></div>
-            <div class="intro-inner">
-              <svg class="lotus-mark" viewBox="0 0 88 54" aria-hidden="true"><path d="M44 47C33 37 34 20 44 7c10 13 11 30 0 40Zm0 0C28 39 19 27 20 14c14 3 22 15 24 33Zm0 0C16 48 7 38 7 27c12-2 27 6 37 20Zm0 0c16-8 25-20 24-33-14 3-22 15-24 33Zm0 0c28 1 37-9 37-20-12-2-27 6-37 20Z"/><path d="M13 48h62"/></svg>
-              <p class="eyebrow">Together with their families</p>
-              <h2>Joyfully invite you<br />to share in their <em>union</em></h2>
-              <p class="body-copy">With reverence for tradition and joy in our hearts, we invite you to bless the marriage of Greeshma and Prasanth. One charts the seas; the other builds the future. Together, they begin a voyage of their own.</p>
-              <div class="vow-line"><span>✧</span><span>With love, both families</span><span>✧</span></div>
-            </div>
-            <div class="section-footnote"><span>WITH JOY AND BLESSINGS</span><span>01 / 04</span></div>
-          </section>
-
-          <section class="ceremony section" id="ceremony">
-            <div class="section-index"><span>02</span><i></i><span>THE CEREMONY</span></div>
-            <div class="ceremony-heading"><p class="eyebrow">A morning of blessings</p><h2>Save the <em>date</em></h2></div>
-            <div class="ceremony-details">
-              <div class="date-card">
-                <div class="date-card-heading"><span class="date-card-weekday">SUNDAY</span><span class="date-card-month">FEBRUARY</span></div>
-                <div class="date-card-main"><strong>07</strong><span class="date-card-year">2027</span></div>
-                <span class="date-card-divider" aria-hidden="true"><i>✦</i></span>
-                <div class="date-card-bottom"><span class="date-card-time">MUHURTHAM</span><span class="date-card-window">12:15 PM — 12:35 PM</span></div>
-              </div>
-              <div class="photo-placeholder" role="img" aria-label="Reserved space for a photograph of Greeshma and Prasanth">
-                <span class="photo-placeholder-mark" aria-hidden="true">✧</span><span class="photo-placeholder-label">COUPLE PORTRAIT</span>
-              </div>
-            </div>
-            <div class="countdown-panel">
-              <p class="eyebrow">Countdown to the muhurtham</p>
-              <div class="countdown" id="weddingCountdown" role="timer" aria-live="off" data-target="2027-02-07T12:15:00+05:30">
-                <div class="countdown-unit"><strong id="countdownDays">--</strong><span>Days</span></div>
-                <div class="countdown-unit"><strong id="countdownHours">--</strong><span>Hours</span></div>
-                <div class="countdown-unit"><strong id="countdownMinutes">--</strong><span>Minutes</span></div>
-                <div class="countdown-unit"><strong id="countdownSeconds">--</strong><span>Seconds</span></div>
-              </div>
-            </div>
-            <div class="venue-block">
-              <span class="venue-icon" aria-hidden="true">⌖</span>
-              <div><p class="eyebrow">The gathering</p><h3>Ashnaz Convention Centre</h3><p class="address">Mayyanad · Kollam, Kerala</p></div>
-              <a class="map-link" href="https://maps.app.goo.gl/unmnoqpucAr46Xxt5?g_st=aw" target="_blank" rel="noreferrer">VIEW MAP <span>↗</span></a>
-            </div>
-            <div class="section-footnote"><span>WITH LOVE, FROM KOLLAM</span><span>02 / 04</span></div>
-          </section>
-
-          <section class="families section" id="families">
-            <div class="section-index"><span>03</span><i></i><span>THE FAMILIES</span></div>
-            <div class="families-heading"><p class="eyebrow">Two homes, one celebration</p><h2>Brought together<br />by <em>love</em></h2></div>
-            <div class="family-grid">
-              <article class="family-card"><span class="family-symbol">❋</span><p class="eyebrow">The bride’s family</p><h3>Greeshma Girish</h3><p class="parent-label">Daughter of</p><p class="parents">K. Girish Kumar<br />&amp; Sulatha Girish</p><p class="family-address">Aramam, Sargadhara Nagar – 42<br />Eravipuram P.O., Kollam</p></article>
-              <div class="family-join" aria-hidden="true"><span>&amp;</span><i></i><span>✧</span></div>
-              <article class="family-card"><span class="family-symbol">❋</span><p class="eyebrow">The groom’s family</p><h3>Prasanth Prathapan</h3><p class="parent-label">Son of</p><p class="parents">Prathapan V.<br />&amp; Shakunthala P.</p><p class="family-address">Elanjikkal Padinjattathil<br />Sree Saravana Nagar – 133<br />Eravipuram P.O., Kollam</p></article>
-            </div>
-            <div class="family-note"><span>❧</span> Your presence will be our greatest blessing <span>❧</span></div>
-            <div class="section-footnote"><span>WITH THE BLESSINGS OF OUR ELDERS</span><span>03 / 04</span></div>
-          </section>
-
-          <section class="closing section" id="closing">
-            <div class="section-index"><span>04</span><i></i><span>UNTIL WE MEET</span></div>
-            <div class="closing-art" aria-hidden="true"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><i>✥</i></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div>
-            <p class="eyebrow">The tide brings us together</p>
-            <h2>A new voyage<br /><em>begins</em></h2>
-            <p class="closing-copy">We look forward to celebrating this auspicious day with you.</p>
-            <div class="closing-names">GREESHMA <span>✦</span> PRASANTH</div>
-            <a class="return-link" href="#welcome">RETURN TO THE BEGINNING <span>↑</span></a>
-            <div class="compliments-panel"><p class="eyebrow">With best compliments from</p><p class="compliments-names">Arun, Lekshmi, Thumbi &amp; Santow <span class="paw-print" role="img" aria-label="paw prints"><svg viewBox="0 0 36 30" aria-hidden="true"><ellipse cx="18" cy="20" rx="8" ry="6.5"/><ellipse cx="7.5" cy="13" rx="3.6" ry="4.6" transform="rotate(-22 7.5 13)"/><ellipse cx="15" cy="7.5" rx="3.4" ry="4.6" transform="rotate(-8 15 7.5)"/><ellipse cx="23" cy="7.5" rx="3.4" ry="4.6" transform="rotate(8 23 7.5)"/><ellipse cx="29" cy="13" rx="3.6" ry="4.6" transform="rotate(22 29 13)"/></svg></span></p></div>
-            <div class="contact-panel"><p class="eyebrow">Bride’s family contacts</p><div class="contact-numbers"><a href="tel:+919656917510">+91 96569 17510</a><a href="tel:+918089917510">+91 80899 17510</a></div></div>
-            <div class="section-footnote"><span>WITH LOVE, FROM BOTH FAMILIES</span><span>04 / 04</span></div>
-          </section>
+  <body class="is-closed">
+    <main aria-label="Wedding invitation of Greeshma and Prasanth">
+      <section class="hero" id="welcome">
+        <div class="sanctum" aria-hidden="true"><img src="assets/mandala.webp" alt="" /><img src="assets/mandala.webp" alt="" /></div>
+        <div class="hero-reveal" id="heroReveal" aria-hidden="true">
+          <p>Together with their families,<br />invite you to celebrate their wedding</p>
+          <h1 id="names" tabindex="-1"><span>Greeshma</span><em>and</em><span>Prasanth</span></h1>
+          <p class="caption">Two hearts, one beautiful voyage</p>
         </div>
-      </div>
-      <nav class="bottom-nav" aria-label="Quick navigation"><a href="#invitation" aria-label="The invitation"><span>01</span> INVITATION</a><a href="#ceremony" aria-label="The ceremony"><span>02</span> CEREMONY</a><a href="#families" aria-label="The families"><span>03</span> FAMILIES</a><a href="#closing" aria-label="Closing"><span>04</span> CLOSING</a><button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute invitation music" title="Mute invitation music" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">MUTE</span></button></nav>
-      <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+        <div class="doors" aria-hidden="true">
+          <div class="door door-left"><img src="assets/door.webp" alt="" /></div>
+          <div class="door door-right"><img src="assets/door.webp" alt="" /></div>
+        </div>
+        <div class="door-light" aria-hidden="true"></div>
+        <picture class="temple" aria-hidden="true">
+          <source media="(min-aspect-ratio: 68/100)" srcset="assets/temple-wide.webp" />
+          <img src="assets/temple.webp" alt="" />
+        </picture>
+        <div aria-hidden="true">
+          <div class="lamp lamp-left"><img src="assets/lamp.webp" alt="" /><i class="flame" style="left:13.5%;top:84.2%;--d:2.5s"></i><i class="flame" style="left:29%;top:85%;--d:2.7s"></i><i class="flame" style="left:71%;top:85%;--d:2.6s"></i><i class="flame" style="left:86.5%;top:84.2%;--d:2.8s"></i></div>
+          <div class="lamp lamp-right"><img src="assets/lamp.webp" alt="" /><i class="flame" style="left:13.5%;top:84.2%;--d:2.5s"></i><i class="flame" style="left:29%;top:85%;--d:2.7s"></i><i class="flame" style="left:71%;top:85%;--d:2.6s"></i><i class="flame" style="left:86.5%;top:84.2%;--d:2.8s"></i></div>
+          <div class="toran"></div>
+          <img class="crown" src="assets/om.webp" alt="" />
+          <div class="standing standing-left"><img src="assets/nilavilakku.webp" alt="" /><i class="flame" style="left:10%;top:30.6%;--d:2.9s"></i><i class="flame" style="left:27%;top:32.4%;--d:3.1s"></i><i class="flame" style="left:73%;top:32.4%;--d:3.0s"></i><i class="flame" style="left:90%;top:30.6%;--d:3.2s"></i></div>
+          <div class="standing standing-right"><img src="assets/nilavilakku.webp" alt="" /><i class="flame" style="left:10%;top:30.6%;--d:2.9s"></i><i class="flame" style="left:27%;top:32.4%;--d:3.1s"></i><i class="flame" style="left:73%;top:32.4%;--d:3.0s"></i><i class="flame" style="left:90%;top:30.6%;--d:3.2s"></i></div>
+          <div class="offering offering-left"><img src="assets/offering.webp" alt="" /><i class="flame" style="left:43%;top:71%;--d:2.9s"></i><i class="flame" style="left:80%;top:87%;--d:3.1s"></i><i class="flame" style="left:91%;top:77%;--d:3.0s"></i></div>
+          <div class="offering offering-right"><img src="assets/offering.webp" alt="" /><i class="flame" style="left:43%;top:71%;--d:2.9s"></i><i class="flame" style="left:80%;top:87%;--d:3.1s"></i><i class="flame" style="left:91%;top:77%;--d:3.0s"></i></div>
+        </div>
+        <div class="helm">
+          <button class="wheel" id="wheel" type="button" aria-label="Turn the ship’s wheel to open the invitation"><img src="assets/wheel.webp" alt="" draggable="false" /></button>
+          <p class="plaque"><strong>Turn the wheel</strong><span>A new voyage begins with a blessing</span></p>
+        </div>
+      </section>
+
+      <section class="wall invitation" id="invitation">
+        <div class="cornice" aria-hidden="true"></div>
+        <div aria-hidden="true">
+          <div class="garland garland-a"><img src="assets/garland.webp" alt="" loading="lazy" /></div>
+          <div class="garland garland-c"><img src="assets/garland.webp" alt="" loading="lazy" /></div>
+          <div class="garland garland-d"><img src="assets/garland.webp" alt="" loading="lazy" /></div>
+          <div class="garland garland-b"><img src="assets/garland.webp" alt="" loading="lazy" /></div>
+          <img class="relief relief-left" src="assets/mandala.webp" alt="" /><img class="relief relief-right" src="assets/mandala.webp" alt="" />
+        </div>
+        <div class="wrap invitation-copy">
+          <p class="lead">Together with their families</p>
+          <h2>Joyfully invite you to share in their union</h2>
+          <p class="body">With reverence for tradition and joy in our hearts, we invite you to bless the marriage of Greeshma and Prasanth. One charts the seas; the other builds the future. Together, they begin a voyage of their own.</p>
+          <p class="sign">With love, both families</p>
+        </div>
+      </section>
+
+      <section class="wall ceremony" id="ceremony">
+        <div class="wrap">
+          <div class="grid">
+            <div class="date">
+              <h2>Save the date</h2>
+              <p class="numeral"><strong>07</strong><span>Sunday<br />February<br />2027</span></p>
+              <p class="muhurtham">Muhurtham <b>12:15 PM – 12:35 PM</b></p>
+            </div>
+            <div class="portrait">
+              <div class="portrait-inner">
+                <!-- To add the couple's photo, replace the two lines below with:
+                     <img class="couple" src="assets/couple.jpg" alt="Greeshma and Prasanth" /> -->
+                <img class="placeholder-relief" src="assets/mandala.webp" alt="" />
+                <span>Couple portrait</span>
+              </div>
+              <img src="assets/frame.webp" alt="" loading="lazy" />
+            </div>
+          </div>
+          <div class="count">
+            <p id="countdownLabel">Countdown to the muhurtham</p>
+            <div class="countdown" id="weddingCountdown" role="timer" aria-live="off" data-target="2027-02-07T12:15:00+05:30">
+              <div class="countdown-unit"><strong id="countdownDays">--</strong><span>Days</span></div>
+              <div class="countdown-unit"><strong id="countdownHours">--</strong><span>Hours</span></div>
+              <div class="countdown-unit"><strong id="countdownMinutes">--</strong><span>Minutes</span></div>
+              <div class="countdown-unit"><strong id="countdownSeconds">--</strong><span>Seconds</span></div>
+            </div>
+          </div>
+          <div class="venue">
+            <p>The gathering</p>
+            <h3>Ashnaz Convention Centre</h3>
+            <p>Mayyanad, Kollam, Kerala</p>
+            <a class="button" href="https://maps.app.goo.gl/unmnoqpucAr46Xxt5?g_st=aw" target="_blank" rel="noreferrer">View map <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="families" id="families">
+        <div class="cornice" aria-hidden="true"></div>
+        <div class="toran" aria-hidden="true"></div>
+        <div class="wrap">
+          <h2>Brought together by love</h2>
+          <div class="family-grid">
+          <article class="family">
+            <p>The bride’s family</p>
+            <h3>Greeshma Girish</h3>
+            <p class="role">Daughter of</p>
+            <p class="parents">K. Girish Kumar<br />&amp; Sulatha Girish</p>
+            <address>Aramam, Sargadhara Nagar – 42<br />Eravipuram P.O., Kollam</address>
+          </article>
+          <div class="family-lamp lit" aria-hidden="true"><img src="assets/nilavilakku.webp" alt="" loading="lazy" /><i class="flame" style="left:10%;top:30.6%;--d:2.9s"></i><i class="flame" style="left:27%;top:32.4%;--d:3.1s"></i><i class="flame" style="left:73%;top:32.4%;--d:3.0s"></i><i class="flame" style="left:90%;top:30.6%;--d:3.2s"></i></div>
+          <article class="family">
+            <p>The groom’s family</p>
+            <h3>Prasanth Prathapan</h3>
+            <p class="role">Son of</p>
+            <p class="parents">Prathapan V.<br />&amp; Shakunthala P.</p>
+            <address>Elanjikkal Padinjattathil<br />Sree Saravana Nagar – 133<br />Eravipuram P.O., Kollam</address>
+          </article>
+          </div>
+          <p class="blessing">Your presence will be our greatest blessing</p>
+        </div>
+      </section>
+
+      <section class="closing" id="closing">
+        <picture class="sea" aria-hidden="true">
+          <source media="(min-aspect-ratio: 90/100)" srcset="assets/sea-wide.webp" />
+          <img src="assets/sea.webp" alt="" loading="lazy" />
+        </picture>
+        <div class="closing-copy">
+          <h2>A new voyage begins</h2>
+          <p>We look forward to celebrating<br />this auspicious day with you.</p>
+          <p class="names">Greeshma &amp; Prasanth</p>
+        </div>
+      </section>
+      <footer class="compliments">
+        <div class="cornice" aria-hidden="true"></div>
+        <p>With best compliments from</p>
+        <p>Arun, Lekshmi, Thumbi &amp; Santow <svg class="paw" viewBox="0 0 36 30" role="img" aria-label="paw prints"><ellipse cx="18" cy="20" rx="8" ry="6.5"/><ellipse cx="7.5" cy="13" rx="3.6" ry="4.6" transform="rotate(-22 7.5 13)"/><ellipse cx="15" cy="7.5" rx="3.4" ry="4.6" transform="rotate(-8 15 7.5)"/><ellipse cx="23" cy="7.5" rx="3.4" ry="4.6" transform="rotate(8 23 7.5)"/><ellipse cx="29" cy="13" rx="3.6" ry="4.6" transform="rotate(22 29 13)"/></svg></p>
+        <div class="contacts">
+          <span>Bride’s family contacts</span>
+          <div><a href="tel:+919656917510">+91 96569 17510</a><a href="tel:+918089917510">+91 80899 17510</a></div>
+        </div>
+        <a class="home" href="#welcome">Return to the beginning</a>
+      </footer>
     </main>
+
+    <nav class="rail" aria-label="Quick navigation">
+      <a href="#invitation">Invitation</a>
+      <a href="#ceremony">Ceremony</a>
+      <a class="rail-wheel" id="dockedWheel" href="#welcome" aria-label="Return to the beginning"><img src="assets/wheel.webp" alt="" /></a>
+      <a href="#families">Families</a>
+      <a href="#closing">Voyage</a>
+    </nav>
+    <button class="sound" id="soundToggle" type="button" aria-label="Play invitation music">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="waves" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="mute" d="m16 9.500 5 5m0-5-5 5"/></svg>
+    </button>
+    <canvas class="petals" id="petals" aria-hidden="true"></canvas>
     <audio id="invitationSong" src="references/trimmed.mp3" preload="none" loop></audio>
     <script src="script.js"></script>
   </body>
