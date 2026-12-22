@@ -28,9 +28,11 @@
 }
 
 * { box-sizing: border-box; }
+/* Elsie joins "st" and "ct" with a loop that clutters small text. Important, because every font shorthand resets it. */
+body * { font-variant-ligatures: no-common-ligatures no-discretionary-ligatures !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 html.is-closed { overflow: hidden; }
-body { margin: 0; background: var(--sea-deep); color: var(--ink); font: 400 18px/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; font-variant-ligatures: no-common-ligatures no-discretionary-ligatures; }
+body { margin: 0; background: var(--sea-deep); color: var(--ink); font: 400 18px/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: none; }
 h1, h2, h3, p, figure { margin: 0; }
 h2 { font: 900 clamp(38px, 10.5vw, 68px)/1.06 var(--display); color: var(--madder); text-wrap: balance; }
