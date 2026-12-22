@@ -1,11 +1,10 @@
-# Greeshma & Prasanth — Wedding Invitation
+# Greeshma & Prasanth: Wedding Invitation
 
-A responsive, single-page digital invitation. The outer frame stays in place while the invitation sections scroll inside it. The first screen is a custom SVG nautical wheel, used as the click target for the invitation reveal. The wheel turns as the invitation opens, and the page has no video playback.
+A responsive, single-page digital invitation in a pink lotus and temple arch theme.
 
-The ceremony section keeps the day and year on separate lines, reserves a framed space for the couple's photo, and counts down to the muhurtham in India time.
+- **Opening:** a brass ship's wheel sits on carved doors inside a lotus arch. Dragging the wheel, tapping it or pressing Enter turns it; the doors open, the bells ring and the song starts.
+- **Muhurtham:** the date sits in a lotus compass, with a countdown in India time on lily pads.
+- **Portrait:** the arch shows a monogram until a photo is added. Put the photo in `assets/` and add an `<img>` inside `.portrait-inner` in `index.html`.
+- **Navigation:** a small ship sails along the bottom bar as the guest scrolls. The mute control sits beside it.
 
-The supplied song starts when the wheel is turned. A mute control stays in the bottom navigation after opening.
-
-Scrolling the opened invitation triggers a brief fall of gold petals across the fixed frame.
-
-Open `index.html` in a browser to view the invitation. The page includes the family compliments and contact links, and loads Cormorant Garamond and DM Sans from Google Fonts with local system fallbacks.
+Open `index.html` in a browser to view the invitation. There is no build step. Fonts (Gotu, Alegreya Sans, Tiro Devanagari Sanskrit) load from Google Fonts with system fallbacks. Animations are switched off for guests who prefer reduced motion.
