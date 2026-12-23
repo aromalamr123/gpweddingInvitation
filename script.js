@@ -144,10 +144,16 @@ const seen = new IntersectionObserver((entries) => {
 }, { rootMargin: "0px 0px -12% 0px" });
 risers.forEach((element) => seen.observe(element));
 
-/* ---------- The invitation wording, decoded from 0s, 1s and code symbols ---------- */
-const decodeWording = (copy) => {
-  const SYMBOLS = "01{}<>/=;[]()#&+01";
-  const LENGTH = 5.6; // seconds
+/* ---------- The invitation wording: a petal lands on the pond and its rings turn 0s and 1s into words ---------- */
+const rippleWording = (section, copy) => {
+  const LENGTH = 5.8; // seconds
+  const LANDS = 1.1; // when the petal touches the water
+  const TEAL = "131,240,230";
+  const GOLD = "255,214,130";
+  const FOAM = "240,255,250";
+  const TURN = Math.PI * 2;
+  const clamp = (value) => Math.max(0, Math.min(1, value));
+
   // The real words stay in the page for screen readers; a stand-in on top plays the animation
   const words = document.createElement("div");
   words.append(...copy.childNodes);
@@ -157,45 +163,123 @@ const decodeWording = (copy) => {
   cipher.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
   words.style.opacity = 0;
   copy.append(words, cipher);
+  const canvas = document.createElement("canvas");
+  canvas.className = "ripple";
+  section.append(canvas);
+  const pen = canvas.getContext("2d");
+  const petal = new Image();
+  petal.src = "assets/petal.svg";
 
   const letters = [];
   const split = (node) => {
     if (node.nodeType !== Node.TEXT_NODE) return [...node.childNodes].forEach(split);
-    const pieces = node.data.split(/(\s+)/).map((piece) => {
+    node.replaceWith(...node.data.split(/(\s+)/).map((piece) => {
       if (!piece.trim()) return piece;
       const word = document.createElement("span"); // keeps line breaks between words only
       word.className = "cipher-word";
       for (const character of piece) {
-        const letter = document.createElement("span");
-        letter.className = "cipher-letter";
-        letter.append(document.createElement("span"));
-        letter.firstChild.textContent = character;
-        word.append(letter);
-        letters.push(letter);
+        const element = document.createElement("span");
+        element.textContent = character;
+        element.style.opacity = 0;
+        word.append(element);
+        letters.push({ element, chance: ((letters.length * 7919) % 101) / 101 });
       }
       return word;
-    });
-    node.replaceWith(...pieces);
+    }));
   };
   split(cipher);
 
-  const chance = letters.map((_, index) => ((index * 7919) % 101) / 101);
-  const draw = (time) => letters.forEach((letter, index) => {
-    const solvedAt = 0.9 + (index / letters.length) * 3 + chance[index] * 1.2;
-    const solved = Math.max(0, Math.min(1, (time - solvedAt) / 0.25));
-    letter.firstChild.style.opacity = solved;
-    letter.style.setProperty("--symbol", 1 - solved);
-    const symbol = SYMBOLS[Math.floor(chance[index] * 97 + time * (5 + chance[index] * 7)) % SYMBOLS.length];
-    if (solved < 1 && letter.dataset.symbol !== symbol) letter.dataset.symbol = symbol;
-  });
-  draw(0);
+  let width, height, centre, reach;
+  const measure = () => {
+    const density = Math.min(devicePixelRatio, 2);
+    width = section.offsetWidth;
+    height = section.offsetHeight;
+    canvas.width = width * density;
+    canvas.height = height * density;
+    pen.setTransform(density, 0, 0, density, 0, 0);
+    pen.textAlign = "center";
+    pen.textBaseline = "middle";
+    for (const letter of letters) {
+      // offsets rather than on-screen boxes, so the section's slide-in does not shift them
+      let x = letter.element.offsetWidth / 2;
+      let y = letter.element.offsetHeight * 0.55;
+      for (let parent = letter.element; parent && parent !== section; parent = parent.offsetParent) {
+        x += parent.offsetLeft;
+        y += parent.offsetTop;
+      }
+      Object.assign(letter, { x, y, font: `${parseFloat(getComputedStyle(letter.element).fontSize) * 0.72}px "Code Symbols", monospace` });
+    }
+    centre = { x: width / 2, y: (letters[0].y + letters.at(-1).y) / 2 };
+    letters.forEach((letter) => { letter.distance = Math.hypot(letter.x - centre.x, letter.y - centre.y); });
+    reach = Math.max(...letters.map((letter) => letter.distance)) + 40;
+  };
+
+  const glow = (x, y, radius, colour, strength) => {
+    const light = pen.createRadialGradient(x, y, 0, x, y, radius);
+    light.addColorStop(0, `rgba(${colour},${strength})`);
+    light.addColorStop(1, `rgba(${colour},0)`);
+    pen.fillStyle = light;
+    pen.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  };
+  const drawPetal = (fall) => {
+    const y = centre.y - 330 * (1 - fall ** 1.8);
+    pen.save();
+    pen.globalAlpha = Math.min(1, fall * 5);
+    glow(centre.x, y, 46, GOLD, 0.6);
+    pen.translate(centre.x + Math.sin(fall * 6) * 16 * (1 - fall), y);
+    pen.rotate(fall * 3.4);
+    if (petal.complete && petal.naturalWidth) pen.drawImage(petal, -17, -17, 34, 34 * (petal.naturalHeight / petal.naturalWidth));
+    pen.restore();
+  };
+  const drawRings = (time, radius) => {
+    const strength = 1 - clamp(time - 4.4);
+    glow(centre.x, centre.y, 70, GOLD, 0.6 * (1 - clamp((time - LANDS) / 0.6)));
+    [[0, FOAM, 2.4, 1], [0, TEAL, 13, 0.2], [20, GOLD, 1.7, 0.8], [42, TEAL, 1.4, 0.55], [70, TEAL, 1.1, 0.3]].forEach(([behind, colour, line, opacity]) => {
+      if (radius <= behind) return;
+      pen.strokeStyle = `rgba(${colour},${opacity * strength})`;
+      pen.lineWidth = line;
+      pen.beginPath();
+      for (let step = 0; step <= 90; step += 1) {
+        const angle = (step / 90) * TURN;
+        const wobble = radius - behind + Math.sin(angle * 9 + time * 3) * 2.4;
+        pen.lineTo(centre.x + Math.cos(angle) * wobble, centre.y + Math.sin(angle) * wobble);
+      }
+      pen.stroke();
+    });
+    for (let spark = 0; spark < 22; spark += 1) {
+      const angle = (spark / 22) * TURN + time * 0.3;
+      glow(centre.x + Math.cos(angle) * radius, centre.y + Math.sin(angle) * radius, 12, spark % 3 ? TEAL : GOLD, 0.85 * strength);
+    }
+  };
+  const draw = (time) => {
+    pen.clearRect(0, 0, width, height);
+    const landed = time >= LANDS;
+    const radius = landed ? reach * clamp((time - LANDS) / 3.7) ** 0.85 : 0;
+    letters.forEach(({ element, chance, x, y, distance, font }) => {
+      const solved = landed ? clamp((radius - distance) / 30 + 0.3) : 0;
+      element.style.opacity = solved;
+      if (solved === 1) return;
+      pen.font = font;
+      pen.fillStyle = `rgba(${TEAL},${(1 - solved) * 0.8})`;
+      pen.fillText(Math.floor(chance * 97 + time * (1.2 + chance * 2.4)) % 2 ? "1" : "0", x, y);
+    });
+    if (landed) drawRings(time, radius);
+    else drawPetal(clamp((time - 0.15) / 0.95));
+  };
 
   let began = 0;
   let finished = false;
+  const refresh = () => {
+    if (finished) return;
+    measure();
+    if (!began) draw(0);
+  };
   const finish = () => {
     finished = true;
     cipher.remove();
+    canvas.remove();
     words.style.opacity = "";
+    removeEventListener("resize", refresh);
   };
   const frame = (now) => {
     if (finished) return;
@@ -204,15 +288,20 @@ const decodeWording = (copy) => {
     draw(time);
     requestAnimationFrame(frame);
   };
+  refresh();
+  document.fonts.load('16px "Code Symbols"').then(refresh, refresh);
+  document.fonts.ready.then(refresh);
+  addEventListener("resize", refresh);
   copy.addEventListener("click", () => { if (began && !finished) finish(); }); // a tap skips to the words
   new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
+    measure();
     began = performance.now();
     requestAnimationFrame(frame);
   }, { threshold: 0.45 }).observe(copy);
 };
-if (!calmMotion) decodeWording($(".deep-copy"));
+if (!calmMotion) rippleWording($(".deep"), $(".deep-copy"));
 
 const dockLinks = [...document.querySelectorAll(".dock a")];
 const current = new IntersectionObserver((entries) => {
